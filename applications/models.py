@@ -7,6 +7,7 @@ class user(db.Model):
     email = db.Column(db.String(120), unique=True, nullable=True)
     is_admin = db.Column(db.Boolean, unique=False, nullable=False)
     scores = db.relationship('Score', backref='user', lazy=True)
+    
 
 class subject(db.Model):
     id = db.Column(db.Integer, primary_key=True)
