@@ -1,0 +1,342 @@
+{% extends 'layout.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+    body {
+        background: linear-gradient(135deg, #8B5CF6, #EC4899);
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .page-title {
+        background: linear-gradient(135deg, #FF1493, #FF69B4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        font-family: 'Poppins', sans-serif;
+        position: relative;
+        display: inline-block;
+    }
+
+    .page-title:after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(135deg, #FF1493, transparent);
+        border-radius: 2px;
+    }
+
+    .create-btn {
+        background: linear-gradient(135deg, #22C55E, #059669);
+        color: white;
+        padding: 0.75rem 2rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        transition: all 0.3s ease;
+        font-family: 'Poppins', sans-serif;
+        box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .create-btn:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+        transform: translateX(-100%);
+        transition: transform 0.5s ease;
+    }
+
+    .create-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+    }
+
+    .create-btn:hover:before {
+        transform: translateX(100%);
+    }
+
+    .create-btn i {
+        font-size: 1.2rem;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .create-btn:hover i {
+        transform: rotate(90deg);
+        background: rgba(255, 255, 255, 0.3);
+    }
+
+    .create-btn span {
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .subject-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2rem;
+        margin: 2rem 0;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0.5rem 1.5rem;
+        border-radius: 25px;
+        font-weight: 500;
+        margin-right: 1rem;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .badge-social {
+        background: #FF4B6E;
+        color: white;
+    }
+
+    .badge-active {
+        background: #22C55E;
+        color: white;
+        float: right;
+    }
+
+    .chapter-table {
+        width: 100%;
+        margin-top: 2rem;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border-radius: 15px;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .chapter-table th {
+        background: #0F172A;
+        color: white;
+        padding: 1.2rem;
+        text-align: left;
+        font-weight: 500;
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .chapter-table td {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1.2rem;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .chapter-table tr:hover td {
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .difficulty-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.4rem 1.2rem;
+        border-radius: 20px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .difficulty-Easy {
+        background: #059669;
+        color: white;
+    }
+
+    .difficulty-Medium {
+        background: #F59E0B;
+        color: white;
+    }
+
+    .difficulty-Hard {
+        background: #EF4444;
+        color: white;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        margin-right: 0.5rem;
+        color: white;
+        transition: transform 0.2s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-edit {
+        background: #2563EB;
+    }
+
+    .btn-delete {
+        background: #DC2626;
+    }
+
+    .btn-quiz {
+        background: #059669;
+    }
+
+    .bottom-actions {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1rem;
+    }
+
+    .bottom-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        color: white;
+        transition: transform 0.2s;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .bottom-btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-add-chapter {
+        background: #059669;
+    }
+
+    .btn-delete-subject {
+        background: #DC2626;
+    }
+
+    .btn-edit-subject {
+        background: #2563EB;
+    }
+
+    .alert {
+        background: #FF4B6E;
+        color: white;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+</style>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+<div class="alert">
+    <i class="fas fa-exclamation-triangle"></i>
+    {{ messages[0] }}
+</div>
+{% endif %}
+{% endwith %}
+
+<div class="dashboard-header">
+    <h1 class="page-title">Welcome to Admin Dashboard</h1>
+    <a href="{{ url_for('admin.add_subject') }}" class="create-btn">
+        <i class="fas fa-plus"></i>
+        <span>Create Subjects</span>
+    </a>
+</div>
+
+<div class="subject-card">
+    <span class="badge badge-social">social</span>
+    <span class="badge badge-active">Active</span>
+
+    <table class="chapter-table">
+        <thead>
+            <tr>
+                <th>Chapter name</th>
+                <th>Description</th>
+                <th>Difficulty</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for chapter in chapters %}
+            <tr>
+                <td>{{ chapter.name }}</td>
+                <td>{{ chapter.description }}</td>
+                <td>
+                    <span class="difficulty-badge difficulty-{{ chapter.difficulty_level }}">
+                        {{ chapter.difficulty_level }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{{ url_for('admin.edit_chapter', id=chapter.id) }}" class="btn btn-edit">
+                        <i class="fas fa-edit"></i>
+                        Edit
+                    </a>
+                    <a href="{{ url_for('admin.delete_chapter', id=chapter.id) }}" class="btn btn-delete">
+                        <i class="fas fa-trash"></i>
+                        Delete
+                    </a>
+                    <a href="{{ url_for('admin.create_quiz', chapter_id=chapter.id) }}" class="btn btn-quiz">
+                        <i class="fas fa-plus"></i>
+                        Create Quiz
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="bottom-actions">
+        <a href="{{ url_for('admin.add_chapter', subject_id=subject.id) }}" class="bottom-btn btn-add-chapter">
+            <i class="fas fa-plus"></i>
+            Add Chapter
+        </a>
+        <a href="{{ url_for('admin.delete_subject', id=subject.id) }}" class="bottom-btn btn-delete-subject">
+            <i class="fas fa-trash"></i>
+            Delete Subject
+        </a>
+        <a href="{{ url_for('admin.edit_subject', id=subject.id) }}" class="bottom-btn btn-edit-subject">
+            <i class="fas fa-edit"></i>
+            Edit Subject
+        </a>
+    </div>
+</div>
+{% endblock %} 

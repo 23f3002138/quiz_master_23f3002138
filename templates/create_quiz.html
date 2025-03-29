@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Create a New Quiz</h2>
+    <form method="POST" action="{{ url_for('admin.create_quiz') }}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Quiz Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="no_of_question" class="form-label">Number of Questions</label>
+            <input type="number" class="form-control" id="no_of_question" name="no_of_question" required>
+        </div>
+        <div class="mb-3">
+            <label for="marks" class="form-label">Total Marks</label>
+            <input type="number" class="form-control" id="marks" name="marks" required>
+        </div>
+        <div class="mb-3">
+            <label for="date" class="form-label">Date</label>
+            <input type="date" class="form-control" id="date" name="date" required>
+        </div>
+        <div class="mb-3">
+            <label for="time" class="form-label">Time</label>
+            <input type="number" class="form-control" id="time" name="time" required>
+        </div>
+        <div class="mb-3">
+            <label for="remark" class="form-label">Remark</label>
+            <textarea class="form-control" id="remark" name="remark"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="chapter_id" class="form-label">Chapter</label>
+            <select class="form-control" id="chapter_id" name="chapter_id" required>
+                {% for chapter in chapters %}
+                    <option value="{{ chapter.id }}">{{ chapter.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Quiz</button>
+    </form>
+</div>
+{% endblock %}

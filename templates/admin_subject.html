@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    {% include 'flash_message.html' %}
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>{{ 'Edit' if subject else 'Add' }} Subject</h3>
+        </div>
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('admin.subject_add') if not subject else url_for('admin.edit_subject', id=subject.id) }}">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Subject Name</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ subject.name if subject else '' }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" name="description" rows="3" required>{{ subject.description if subject else '' }}</textarea>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="status" name="status" {% if subject and subject.status %}checked{% endif %}>
+                    <label class="form-check-label" for="status">Active</label>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-primary">{{ 'Update' if subject else 'Create' }} Subject</button>
+                    <a href="{{ url_for('admin.admin') }}" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Questions for Quiz: {{ quiz.name }}</h2>
+    <a href="{{ url_for('admin.add_questions', quiz_id=quiz.id) }}" class="btn btn-primary mb-3">Add Question</a>
+    
+    {% if quiz.questions %}
+        <ul class="list-group">
+            {% for question in quiz.questions %}
+                <li class="list-group-item">
+                    <strong>Q{{ loop.index }}:</strong> {{ question.question_name }}
+                    <br>
+                    <ul>
+                        <li>A) {{ question.option1 }}</li>
+                        <li>B) {{ question.option2 }}</li>
+                        <li>C) {{ question.option3 }}</li>
+                        <li>D) {{ question.option4 }}</li>
+                    </ul>
+                    <p><strong>Correct Answer:</strong> Option {{ question.correct_option }}</p>
+                    <a href="{{ url_for('admin.edit_question', question_id=question.id) }}" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="{{ url_for('admin.delete_question', question_id=question.id) }}" class="btn btn-sm btn-danger">Delete</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No questions added yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
