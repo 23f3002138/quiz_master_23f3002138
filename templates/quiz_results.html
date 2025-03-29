@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    {% include 'flash_message.html' %}
+    
+    <div class="card">
+        <div class="card-header">
+            <h3>Quiz Results</h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info">
+                <h4>Your Score: {{ score.marks }} out of {{ total_questions }}</h4>
+                <p>Percentage: {{ (score.marks / total_questions * 100)|round(2) }}%</p>
+            </div>
+
+            {% for answer in answers %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5>{{ loop.index }}. {{ answer.quiz.question }}</h5>
+                    
+                    <div class="mb-2 {% if answer.quiz.correct_answer == 'A' %}text-success{% endif %} {% if answer.selected_answer == 'A' and answer.quiz.correct_answer != 'A' %}text-danger{% endif %}">
+                        A) {{ answer.quiz.option_a }}
+                        {% if answer.selected_answer == 'A' %}<i class="fas fa-check"></i>{% endif %}
+                    </div>
+                    
+                    <div class="mb-2 {% if answer.quiz.correct_answer == 'B' %}text-success{% endif %} {% if answer.selected_answer == 'B' and answer.quiz.correct_answer != 'B' %}text-danger{% endif %}">
+                        B) {{ answer.quiz.option_b }}
+                        {% if answer.selected_answer == 'B' %}<i class="fas fa-check"></i>{% endif %}
+                    </div>
+                    
+                    <div class="mb-2 {% if answer.quiz.correct_answer == 'C' %}text-success{% endif %} {% if answer.selected_answer == 'C' and answer.quiz.correct_answer != 'C' %}text-danger{% endif %}">
+                        C) {{ answer.quiz.option_c }}
+                        {% if answer.selected_answer == 'C' %}<i class="fas fa-check"></i>{% endif %}
+                    </div>
+                    
+                    <div class="mb-2 {% if answer.quiz.correct_answer == 'D' %}text-success{% endif %} {% if answer.selected_answer == 'D' and answer.quiz.correct_answer != 'D' %}text-danger{% endif %}">
+                        D) {{ answer.quiz.option_d }}
+                        {% if answer.selected_answer == 'D' %}<i class="fas fa-check"></i>{% endif %}
+                    </div>
+
+                    {% if answer.selected_answer != answer.quiz.correct_answer %}
+                    <div class="alert alert-warning mt-2">
+                        <strong>Explanation:</strong> {{ answer.quiz.explanation }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="d-flex justify-content-between">
+                <a href="{{ url_for('user.subject_chapters', subject_id=chapter.subject_id) }}" class="btn btn-primary">Back to Chapters</a>
+                <a href="{{ url_for('user.take_quiz', chapter_id=chapter.id) }}" class="btn btn-success">Retake Quiz</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

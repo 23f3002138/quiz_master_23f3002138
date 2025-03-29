@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    {% include 'flash_message.html' %}
+    
+    <!-- User's Recent Scores -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>Your Recent Quiz Scores</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Quiz</th>
+                            <th>Score</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for score in recent_scores %}
+                        <tr>
+                            <td>{{ score.quiz.question }}</td>
+                            <td>{{ score.marks }}</td>
+                            <td>{{ score.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Subjects -->
+    <div class="card">
+        <div class="card-header">
+            <h3>Available Subjects</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {% for subject in subjects %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ subject.name }}</h5>
+                            <p class="card-text">{{ subject.description }}</p>
+                            <a href="{{ url_for('user.subject_chapters', subject_id=subject.id) }}" class="btn btn-primary">View Chapters</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

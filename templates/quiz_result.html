@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    {% include 'flash_message.html' %}
+    
+    <div class="result-card">
+        <h2 class="text-center mb-4">Quiz Result</h2>
+        <div class="result-details">
+            <div class="quiz-info">
+                <h3>{{ quiz.name }}</h3>
+                <p class="subject-info">Subject: {{ quiz.chapter.subject.name }}</p>
+                <p class="chapter-info">Chapter: {{ quiz.chapter.name }}</p>
+            </div>
+            
+            <div class="score-circle">
+                <div class="score-value">{{ marks|round|int }}</div>
+                <div class="score-text">Marks Obtained</div>
+            </div>
+            
+            <div class="result-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Marks</span>
+                    <span class="stat-value">{{ quiz.marks }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Correct Answers</span>
+                    <span class="stat-value correct">{{ correct_answers }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Wrong Answers</span>
+                    <span class="stat-value wrong">{{ wrong_answers }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time Taken</span>
+                    <span class="stat-value">
+                        {% if time_spent %}
+                            {% set minutes = (time_spent // 60)|int %}
+                            {% set seconds = (time_spent % 60)|int %}
+                            {{ minutes }}m {{ seconds }}s
+                        {% else %}
+                            Not recorded
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            
+            <div class="result-status">
+                <div class="marks-obtained">
+                    <span class="marks-label">Marks Obtained:</span>
+                    <span class="marks-value">{{ marks|round|int }}/{{ quiz.marks }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .result-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 2rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .quiz-info {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .quiz-info h3 {
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+    
+    .subject-info, .chapter-info {
+        color: #7f8c8d;
+        margin: 0.25rem 0;
+    }
+    
+    .score-circle {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #4158D0 0%, #C850C0 100%);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 2rem;
+    }
+    
+    .score-value {
+        font-size: 2.5rem;
+        font-weight: bold;
+        line-height: 1;
+    }
+    
+    .score-text {
+        font-size: 0.9rem;
+        opacity: 0.9;
+    }
+    
+    .result-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-item {
+        text-align: center;
+        padding: 1rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .stat-label {
+        display: block;
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .stat-value.correct {
+        color: #28a745;
+    }
+    
+    .stat-value.wrong {
+        color: #dc3545;
+    }
+    
+    .result-status {
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .marks-obtained {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        background: #f8f9fa;
+        border-radius: 8px;
+        font-size: 1.2rem;
+    }
+    
+    .marks-label {
+        color: #6c757d;
+        margin-right: 0.5rem;
+    }
+    
+    .marks-value {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+</style>
+{% endblock %} 

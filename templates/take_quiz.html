@@ -1,0 +1,348 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Take Quiz - {{ quiz.name }}
+{% endblock %}
+
+{% block style %}
+<style>
+    .quiz-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 20px;
+        position: relative;
+    }
+
+    .quiz-header {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .quiz-title {
+        font-size: 1.8rem;
+        color: #1a1a2e;
+        margin: 0 0 1rem 0;
+    }
+
+    .quiz-info {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        color: #666;
+        font-size: 1rem;
+    }
+
+    .quiz-info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .quiz-form {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .question-block {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .question-block:hover {
+        transform: translateY(-2px);
+    }
+
+    .question-text {
+        font-size: 1.2rem;
+        color: #1a1a2e;
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+    }
+
+    .options {
+        display: grid;
+        gap: 1rem;
+    }
+
+    .option-item {
+        background: #f8f9fa;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .option-item:hover {
+        background: rgba(65, 88, 208, 0.05);
+        border-color: #4158D0;
+    }
+
+    .option-item input[type="radio"] {
+        display: none;
+    }
+
+    .option-item label {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        cursor: pointer;
+        width: 100%;
+        margin: 0;
+    }
+
+    .option-item label::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border: 2px solid #4158D0;
+        border-radius: 50%;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+    .option-item input[type="radio"]:checked + label::before {
+        background-color: #4158D0;
+        box-shadow: inset 0 0 0 4px white;
+    }
+
+    .option-item input[type="radio"]:checked + label {
+        color: #4158D0;
+        font-weight: 500;
+    }
+
+    .timer {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: white;
+        padding: 15px 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        font-weight: 600;
+        color: #4158D0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .timer i {
+        font-size: 1.2rem;
+    }
+
+    .timer.warning {
+        color: #ff4b4b;
+        animation: pulse 1s infinite;
+    }
+
+    .progress-bar {
+        height: 5px;
+        background: #f0f0f0;
+        border-radius: 5px;
+        margin: 2rem 0;
+        overflow: hidden;
+    }
+
+    .progress {
+        height: 100%;
+        background: linear-gradient(135deg, #4158D0 0%, #C850C0 100%);
+        transition: width 0.3s ease;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, #4158D0 0%, #C850C0 100%);
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 25px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        width: 100%;
+        margin-top: 2rem;
+        cursor: pointer;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(65, 88, 208, 0.3);
+    }
+
+    .submit-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+        .quiz-container {
+            padding: 10px;
+        }
+
+        .quiz-info {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .timer {
+            position: sticky;
+            top: 0;
+            right: 0;
+            width: 100%;
+            border-radius: 0;
+            text-align: center;
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="quiz-container">
+    <div class="timer" id="timer">
+        <i class="fas fa-clock"></i>
+        <span id="time">loading...</span>
+    </div>
+
+    <div class="quiz-header">
+        <h1 class="quiz-title">{{ quiz.name }}</h1>
+        <div class="quiz-info">
+            <div class="quiz-info-item">
+                <i class="fas fa-list-ol"></i>
+                <span>Questions: {{ quiz.no_of_question }}</span>
+            </div>
+            <div class="quiz-info-item">
+                <i class="fas fa-star"></i>
+                <span>Total Marks: {{ quiz.marks }}</span>
+            </div>
+            <div class="quiz-info-item">
+                <i class="fas fa-clock"></i>
+                <span>Time: {{ quiz.time }} minutes</span>
+            </div>
+        </div>
+    </div>
+    
+    <form method="POST" class="quiz-form" id="quizForm" action="{{ url_for('user.save_answer', id=quiz.id) }}">
+        <input type="hidden" name="start_time" id="startTime">
+        <input type="hidden" name="quiz_id" value="{{ quiz.id }}">
+        
+        <div class="progress-bar">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        {% for question in questions %}
+        <div class="question-block">
+            <div class="question-text">{{ loop.index }}. {{ question.question_name }}</div>
+            <div class="options">
+                <div class="option-item">
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_1" value="option1" required>
+                    <label for="q{{ question.id }}_1">{{ question.option1 }}</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_2" value="option2" required>
+                    <label for="q{{ question.id }}_2">{{ question.option2 }}</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_3" value="option3" required>
+                    <label for="q{{ question.id }}_3">{{ question.option3 }}</label>
+                </div>
+                <div class="option-item">
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_4" value="option4" required>
+                    <label for="q{{ question.id }}_4">{{ question.option4 }}</label>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="submit-btn" id="submitBtn">Submit Quiz</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set start time when page loads
+        const startTime = Math.floor(Date.now() / 1000);
+        document.getElementById('startTime').value = startTime;
+
+        // Timer functionality
+        const quizTime = {{ quiz.time }} * 60; // Convert minutes to seconds
+        let timeLeft = quizTime;
+        const timerElement = document.getElementById('timer');
+        const progressBar = document.getElementById('progressBar');
+        
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('time').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Update progress bar
+            const progress = ((quizTime - timeLeft) / quizTime) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            // Add warning class when less than 5 minutes remaining
+            if (timeLeft <= 300) {
+                timerElement.classList.add('warning');
+            }
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('quizForm').submit();
+            }
+            timeLeft--;
+        }
+
+        updateTimer();
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        const form = document.getElementById('quizForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const questions = document.querySelectorAll('.question-block');
+            let allAnswered = true;
+            let unansweredQuestions = [];
+            
+            questions.forEach((question, index) => {
+                const radios = question.querySelectorAll('input[type="radio"]:checked');
+                if (radios.length === 0) {
+                    allAnswered = false;
+                    unansweredQuestions.push(index + 1);
+                }
+            });
+
+            if (!allAnswered) {
+                alert(`Please answer all questions before submitting.\nUnanswered questions: ${unansweredQuestions.join(', ')}`);
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+            
+            clearInterval(timerInterval);
+            form.submit();
+        });
+    });
+</script>
+{% endblock %} 

@@ -1,0 +1,136 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Scores
+{% endblock %}
+
+{% block style %}
+<style>
+    .score-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 20px;
+    }
+
+    .score-header {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .score-title {
+        font-size: 1.8rem;
+        color: #1a1a2e;
+        margin-bottom: 1rem;
+    }
+
+    .score-table {
+        width: 100%;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .score-table th {
+        background: linear-gradient(135deg, #4158D0 0%, #C850C0 100%);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+    }
+
+    .score-table td {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .score-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .score-table tr:hover {
+        background: rgba(65, 88, 208, 0.05);
+    }
+
+    .score-percentage {
+        font-weight: 600;
+    }
+
+    .score-percentage.high {
+        color: #28a745;
+    }
+
+    .score-percentage.medium {
+        color: #ffc107;
+    }
+
+    .score-percentage.low {
+        color: #dc3545;
+    }
+
+    .no-scores {
+        text-align: center;
+        padding: 2rem;
+        color: #666;
+        font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+        .score-container {
+            padding: 10px;
+        }
+
+        .score-table {
+            display: block;
+            overflow-x: auto;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="score-container">
+    <div class="score-header">
+        <h1 class="score-title">Your Quiz Scores</h1>
+    </div>
+
+    {% if scores %}
+    <div class="table-responsive">
+        <table class="score-table">
+            <thead>
+                <tr>
+                    <th>Quiz Name</th>
+                    <th>Score</th>
+                    <th>Total Marks</th>
+                    <th>Percentage</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in scores %}
+                {% set percentage = (item.score / item.total_marks * 100) | round(2) %}
+                <tr>
+                    <td>{{ item.quiz.name }}</td>
+                    <td>{{ item.score }}</td>
+                    <td>{{ item.total_marks }}</td>
+                    <td class="score-percentage {{ 'high' if percentage >= 75 else 'medium' if percentage >= 50 else 'low' }}">
+                        {{ percentage }}%
+                    </td>
+                    <td>{{ datetime.fromtimestamp(item.timestamp).strftime('%d %b %Y') }}</td>
+                    <td>{{ datetime.fromtimestamp(item.timestamp).strftime('%I:%M %p') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="no-scores">
+        <p>You haven't taken any quizzes yet.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

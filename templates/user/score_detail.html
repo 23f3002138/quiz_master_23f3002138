@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Result Details | Quiz Master{% endblock %}
+
+{% block style %}
+<style>
+    .score-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 0 15px;
+    }
+    
+    .back-btn {
+        margin-bottom: 1rem;
+        display: inline-block;
+    }
+    
+    .score-card {
+        background-color: #fff;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .score-header {
+        background-color: #f8f9fa;
+        padding: 1.5rem;
+        border-bottom: 1px solid #e9ecef;
+        text-align: center;
+    }
+    
+    .quiz-name {
+        margin: 0 0 0.5rem;
+        color: #343a40;
+    }
+    
+    .quiz-subject {
+        color: #6c757d;
+        margin-bottom: 1rem;
+    }
+    
+    .score-circle {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background-color: #28a745;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+    }
+    
+    .score-percentage {
+        font-size: 2.5rem;
+        font-weight: bold;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+    }
+    
+    .score-text {
+        font-size: 0.9rem;
+    }
+    
+    .score-details {
+        padding: 1.5rem;
+    }
+    
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e9ecef;
+    }
+    
+    .detail-row:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    
+    .detail-label {
+        font-weight: 500;
+        color: #6c757d;
+    }
+    
+    .detail-value {
+        font-weight: 600;
+        color: #343a40;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="score-container">
+    <a href="{{ url_for('user.my_scores') }}" class="back-btn btn btn-sm btn-outline-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Quiz History
+    </a>
+    
+    <div class="score-card">
+        <div class="score-header">
+            <h1 class="quiz-name">{{ quiz.name }}</h1>
+            <p class="quiz-subject">{{ quiz.chapter.subject.name }} - {{ quiz.chapter.name }}</p>
+            
+            <div class="score-circle">
+                <span class="score-percentage">{{ (score.marks / quiz.marks * 100)|round|int }}%</span>
+                <span class="score-text">{{ score.marks }}/{{ quiz.marks }} points</span>
+            </div>
+        </div>
+        
+        <div class="score-details">
+            <div class="detail-row">
+                <span class="detail-label">Quiz Date</span>
+                <span class="detail-value">{{ quiz.date.strftime('%d %b %Y') }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Attempt Date</span>
+                <span class="detail-value">
+                    {% if score.date_created %}
+                        {{ score.date_created.strftime('%d %b %Y, %H:%M') }}
+                    {% else %}
+                        {{ score.timestamp|format_timestamp }}
+                    {% endif %}
+                </span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Time Spent</span>
+                <span class="detail-value">
+                    {% if score.time_taken is defined %}
+                        {{ score.time_taken }} seconds
+                    {% else %}
+                        Not recorded
+                    {% endif %}
+                </span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Questions</span>
+                <span class="detail-value">{{ quiz.no_of_question }}</span>
+            </div>
+            
+            <div class="detail-row">
+                <span class="detail-label">Result</span>
+                <span class="detail-value">
+                    {% if (score.marks / quiz.marks * 100)|round|int >= 40 %}
+                        <span class="badge bg-success">passed</span>
+                    {% else %}
+                        <span class="badge bg-danger">failed</span>
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

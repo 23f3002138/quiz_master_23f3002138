@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Quiz Management</h2>
+    <form method="POST" class="mt-4" id="quizForm">
+        <!-- ... other form fields ... -->
+        <div class="mb-3">
+            <label for="date" class="form-label">Quiz Date</label>
+            <input type="date" class="form-control" id="date" name="date" required>
+        </div>
+        <!-- ... other form fields ... -->
+    </form>
+</div>
+
+{% block script %}
+<script>
+    // Set minimum date to today
+    const dateInput = document.getElementById('date');
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const yyyy = today.getFullYear();
+    const minDate = yyyy + '-' + mm + '-' + dd;
+    dateInput.min = minDate;
+    dateInput.value = minDate;
+
+    // Question count validation
+    const form = document.getElementById('quizForm');
+    const addQuestionBtn = document.getElementById('addQuestionBtn');
+    let currentQuestionCount = 0;
+
+    function updateAddQuestionButton() {
+        const maxQuestions = parseInt(document.getElementById('no_of_question').value) || 0;
+        if (currentQuestionCount >= maxQuestions) {
+            addQuestionBtn.style.display = 'none';
+        } else {
+            addQuestionBtn.style.display = 'block';
+        }
+    }
+
+    // Update on form load and when number of questions changes
+    document.getElementById('no_of_question').addEventListener('change', updateAddQuestionButton);
+    updateAddQuestionButton();
+</script>
+{% endblock %}
+{% endblock %} 

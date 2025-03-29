@@ -1,0 +1,240 @@
+{% extends 'layout.html' %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block style %}
+<style>
+    .dashboard-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 20px;
+    }
+
+    .welcome-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+        color: #1a1a2e;
+        margin-bottom: 0.5rem;
+    }
+
+    .welcome-text {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .dashboard-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+        color: #1a1a2e;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .card-title i {
+        color: #4158D0;
+    }
+
+    .card-content {
+        color: #666;
+        font-size: 1.1rem;
+    }
+
+    .quiz-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+        color: #1a1a2e;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .section-title i {
+        color: #4158D0;
+    }
+
+    .quiz-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .quiz-card {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        transition: transform 0.3s ease;
+    }
+
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .quiz-title {
+        font-size: 1.2rem;
+        color: #1a1a2e;
+        margin-bottom: 0.5rem;
+    }
+
+    .quiz-info {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    .quiz-actions {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-view {
+        background: #4158D0;
+        color: white;
+    }
+
+    .btn-view:hover {
+        background: #2a3b8f;
+    }
+
+    .btn-start {
+        background: #28a745;
+        color: white;
+    }
+
+    .btn-start:hover {
+        background: #218838;
+    }
+
+    .no-quizzes {
+        text-align: center;
+        padding: 2rem;
+        color: #666;
+        font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-container {
+            padding: 10px;
+        }
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h1 class="welcome-title">Welcome, {{ user.full_name }}!</h1>
+        <p class="welcome-text">Here's your quiz dashboard overview</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <h2 class="card-title">
+                <i class="fas fa-trophy"></i>
+                Total Quizzes Taken
+            </h2>
+            <p class="card-content">{{ scores|length }}</p>
+        </div>
+        <div class="dashboard-card">
+            <h2 class="card-title">
+                <i class="fas fa-star"></i>
+                Average Score
+            </h2>
+            <p class="card-content">
+                {% if scores %}
+                    {{ "%.1f"|format(scores|map(attribute='marks')|sum / scores|length) }}%
+                {% else %}
+                    N/A
+                {% endif %}
+            </p>
+        </div>
+        <div class="dashboard-card">
+            <h2 class="card-title">
+                <i class="fas fa-calendar"></i>
+                Last Quiz Taken
+            </h2>
+            <p class="card-content">
+                {% if scores %}
+                    {{ datetime.fromtimestamp(scores|sort(attribute='timestamp')|last.timestamp).strftime('%d %b %Y') }}
+                {% else %}
+                    N/A
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="quiz-section">
+        <h2 class="section-title">
+            <i class="fas fa-calendar-alt"></i>
+            Upcoming Quizzes
+        </h2>
+        {% if quizzes %}
+        <div class="quiz-list">
+            {% for quiz in quizzes %}
+            <div class="quiz-card">
+                <h3 class="quiz-title">{{ quiz.name }}</h3>
+                <div class="quiz-info">
+                    <p>Subject: {{ quiz.chapter.subject.name }}</p>
+                    <p>Chapter: {{ quiz.chapter.name }}</p>
+                    <p>Questions: {{ quiz.no_of_question }}</p>
+                    <p>Total Marks: {{ quiz.marks }}</p>
+                    <p>Date: {{ quiz.date.strftime('%d %b %Y') }}</p>
+                </div>
+                <div class="quiz-actions">
+                    <a href="{{ url_for('user.view_quiz', id=quiz.id) }}" class="btn btn-view">View Details</a>
+                    <a href="{{ url_for('user.start_quiz', id=quiz.id) }}" class="btn btn-start">Start Quiz</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-quizzes">
+            <p>No upcoming quizzes available at the moment.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %} 
