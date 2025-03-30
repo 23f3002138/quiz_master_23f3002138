@@ -11,7 +11,7 @@
         margin: 0;
         padding: 0;
     }
-    
+
     /* Container styles */
     .container {
         width: 100%;
@@ -19,7 +19,7 @@
         margin: 1.5rem auto;
         padding: 0 15px;
     }
-    
+
     /* Stats grid layout */
     .stats-grid {
         display: grid;
@@ -27,19 +27,19 @@
         gap: 15px;
         margin-bottom: 1.5rem;
     }
-    
+
     @media (max-width: 992px) {
         .stats-grid {
             grid-template-columns: repeat(2, 1fr);
         }
     }
-    
+
     @media (max-width: 576px) {
         .stats-grid {
             grid-template-columns: 1fr;
         }
     }
-    
+
     /* Card styles */
     .card {
         background-color: #fff;
@@ -47,7 +47,7 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         overflow: hidden;
     }
-    
+
     .card-header {
         padding: 1rem;
         background-color: #f8f9fa;
@@ -56,23 +56,23 @@
         justify-content: space-between;
         align-items: center;
     }
-    
+
     .card-header h3 {
         margin: 0;
         font-size: 1.25rem;
         color: #343a40;
     }
-    
+
     .card-body {
         padding: 1rem;
     }
-    
+
     .card-title {
         margin: 0 0 10px 0;
         font-size: 1rem;
         color: #6c757d;
     }
-    
+
     .card-text {
         font-size: 2.5rem;
         font-weight: 300;
@@ -80,7 +80,7 @@
         margin: 0;
         color: #343a40;
     }
-    
+
     /* Button styles */
     .btn {
         display: inline-block;
@@ -98,72 +98,72 @@
         transition: all 0.15s ease-in-out;
         cursor: pointer;
     }
-    
+
     .btn-primary {
         background-color: #007bff;
         border-color: #007bff;
         color: white;
     }
-    
+
     .btn-primary:hover {
         background-color: #0069d9;
         border-color: #0062cc;
     }
-    
+
     .btn-sm {
         padding: 0.25rem 0.5rem;
         font-size: 0.875rem;
         border-radius: 0.2rem;
     }
-    
+
     .btn-outline-primary {
         color: #007bff;
         border-color: #007bff;
         background-color: transparent;
     }
-    
+
     .btn-outline-primary:hover {
         color: #fff;
         background-color: #007bff;
         border-color: #007bff;
     }
-    
+
     .btn-outline-success {
         color: #28a745;
         border-color: #28a745;
         background-color: transparent;
     }
-    
+
     .btn-outline-success:hover {
         color: #fff;
         background-color: #28a745;
         border-color: #28a745;
     }
-    
+
     .btn-outline-danger {
         color: #dc3545;
         border-color: #dc3545;
         background-color: transparent;
     }
-    
+
     .btn-outline-danger:hover {
         color: #fff;
         background-color: #dc3545;
         border-color: #dc3545;
     }
-    
+
     /* Tree view styles */
     .tree-view {
         margin-top: 20px;
     }
-    
+
     .tree-subject {
         background-color: #f8f9fa;
         border-radius: 4px;
         margin-bottom: 15px;
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
-    
+
     .subject-header {
         padding: 12px 15px;
         background-color: #e9ecef;
@@ -174,29 +174,29 @@
         cursor: pointer;
         border-left: 4px solid #007bff;
     }
-    
+
     .subject-header:hover {
         background-color: #dee2e6;
     }
-    
+
     .subject-info {
         display: flex;
         align-items: center;
         flex: 1;
     }
-    
+
     .subject-icon {
         margin-right: 10px;
         color: #007bff;
     }
-    
+
     .subject-name {
         font-weight: 600;
         font-size: 1.1rem;
         margin: 0;
         color: #343a40;
     }
-    
+
     .subject-description {
         color: #6c757d;
         margin: 0 0 0 10px;
@@ -206,45 +206,45 @@
         overflow: hidden;
         text-overflow: ellipsis;
     }
-    
+
     .subject-status {
         margin-left: 10px;
         padding: 3px 8px;
         border-radius: 12px;
         font-size: 0.75rem;
     }
-    
+
     .status-active {
         background-color: #d4edda;
         color: #155724;
     }
-    
+
     .status-inactive {
         background-color: #f8d7da;
         color: #721c24;
     }
-    
+
     .subject-actions {
         display: flex;
         gap: 5px;
     }
-    
+
     .chapter-container {
         display: none;
         padding: 0;
         overflow: hidden;
     }
-    
+
     .show-chapters {
         display: block;
     }
-    
+
     .chapter-list {
         list-style-type: none;
         padding: 0;
         margin: 0;
     }
-    
+
     .chapter-item {
         padding: 10px 15px 10px 45px;
         border-top: 1px solid #e9ecef;
@@ -253,77 +253,77 @@
         justify-content: space-between;
         align-items: center;
     }
-    
+
     .chapter-item:hover {
         background-color: #f8f9fa;
     }
-    
+
     .chapter-item:before {
         content: "┗━";
         position: absolute;
         color: #adb5bd;
         left: 25px;
     }
-    
+
     .chapter-info {
         display: flex;
         align-items: center;
     }
-    
+
     .chapter-icon {
         margin-right: 10px;
         color: #6c757d;
     }
-    
+
     .chapter-name {
         font-weight: 500;
         margin: 0;
         color: #343a40;
     }
-    
+
     .difficulty-badge {
         margin-left: 10px;
         padding: 2px 6px;
         border-radius: 10px;
         font-size: 0.75rem;
     }
-    
+
     .difficulty-Easy {
         background-color: #d4edda;
         color: #155724;
     }
-    
+
     .difficulty-Medium {
         background-color: #fff3cd;
         color: #856404;
     }
-    
+
     .difficulty-Hard {
         background-color: #f8d7da;
         color: #721c24;
     }
-    
+
     .chapter-actions {
         display: flex;
         gap: 5px;
     }
-    
+
     .empty-message {
         padding: 15px;
         color: #6c757d;
         font-style: italic;
         text-align: center;
     }
-    
+
     .toggle-icon {
         transition: transform 0.3s ease;
         margin-left: 12px;
     }
-    
+
     .rotate-icon {
         transform: rotate(90deg);
     }
-    
+
     .subject-count-badge {
         background-color: #e9ecef;
         color: #495057;
@@ -332,7 +332,7 @@
         font-size: 0.75rem;
         margin-left: 10px;
     }
-    
+
     /* Alert styles */
     .alert {
         position: relative;
@@ -341,26 +341,26 @@
         border: 1px solid transparent;
         border-radius: 0.25rem;
     }
-    
+
     .alert-info {
         color: #0c5460;
         background-color: #d1ecf1;
         border-color: #bee5eb;
     }
-    
+
     /* Recent activities section */
     .activities-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 15px;
     }
-    
+
     @media (max-width: 768px) {
         .activities-grid {
             grid-template-columns: 1fr;
         }
     }
-    
+
     /* List group styles */
     .list-group {
         display: flex;
@@ -368,7 +368,7 @@
         padding-left: 0;
         margin-bottom: 0;
     }
-    
+
     .list-group-item {
         position: relative;
         display: block;
@@ -376,42 +376,56 @@
         background-color: #fff;
         border-bottom: 1px solid rgba(0, 0, 0, 0.125);
     }
-    
+
     .list-group-item:first-child {
         border-top-left-radius: 0.25rem;
         border-top-right-radius: 0.25rem;
     }
-    
+
     .list-group-item:last-child {
         border-bottom-right-radius: 0.25rem;
         border-bottom-left-radius: 0.25rem;
         border-bottom: none;
     }
-    
+
     .d-flex {
         display: flex;
     }
-    
+
     .w-100 {
         width: 100%;
     }
-    
+
     .justify-content-between {
         justify-content: space-between;
     }
-    
+
     .mb-1 {
         margin-bottom: 0.25rem;
     }
-    
+
     .mb-4 {
         margin-bottom: 1.5rem;
     }
-    
+
     small {
         font-size: 80%;
         font-weight: 400;
         color: #6c757d;
+    }
+
+    /* Time duration styles */
+    .time-duration {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+        color: #E5E7EB;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .time-duration i {
+        color: #6B7280;
     }
 </style>
 {% endblock %}
@@ -419,7 +433,7 @@
 {% block content %}
 <div class="container">
     {% include 'flash_message.html' %}
-    
+
     <!-- Statistics Cards -->
     <div class="stats-grid">
         <div class="card">
@@ -457,77 +471,85 @@
         <div class="card-body">
             <div class="tree-view">
                 {% if subjects %}
-                    {% for subject in subjects %}
-                    <div class="tree-subject">
-                        <div class="subject-header" data-toggle="subject-{{ subject.id }}">
-                            <div class="subject-info">
-                                <i class="fas fa-book subject-icon"></i>
-                                <h4 class="subject-name">{{ subject.name }}</h4>
-                                <p class="subject-description">{{ subject.description }}</p>
-                                <span class="subject-status {% if subject.status %}status-active{% else %}status-inactive{% endif %}">
-                                    {% if subject.status %}Active{% else %}Inactive{% endif %}
-                                </span>
-                                <span class="subject-count-badge">
-                                    {{ subject.chapters|length }} chapters
-                                </span>
+                {% for subject in subjects %}
+                <div class="tree-subject">
+                    <div class="subject-header" data-toggle="subject-{{ subject.id }}">
+                        <div class="subject-info">
+                            <i class="fas fa-book subject-icon"></i>
+                            <h4 class="subject-name">{{ subject.name }}</h4>
+                            <p class="subject-description">{{ subject.description }}</p>
+                            <span
+                                class="subject-status {% if subject.status %}status-active{% else %}status-inactive{% endif %}">
+                                {% if subject.status %}Active{% else %}Inactive{% endif %}
+                            </span>
+                            <span class="subject-count-badge">
+                                {{ subject.chapters|length }} chapters
+                            </span>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="subject-actions">
+                                <a href="{{ url_for('admin.edit_subject', id=subject.id) }}"
+                                    class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{{ url_for('admin.chapter_add', subject_id=subject.id) }}"
+                                    class="btn btn-outline-success btn-sm">
+                                    <i class="fas fa-plus"></i> Add Chapter
+                                </a>
+                                <a href="{{ url_for('admin.delete_subject', id=subject.id) }}"
+                                    class="btn btn-outline-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this subject? This will also delete all associated chapters and quizzes.')">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
                             </div>
-                            <div class="d-flex align-items-center">
-                                <div class="subject-actions">
-                                    <a href="{{ url_for('admin.edit_subject', id=subject.id) }}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-chevron-right toggle-icon"></i>
+                        </div>
+                    </div>
+
+                    <div class="chapter-container" id="subject-{{ subject.id }}">
+                        {% if subject.chapters %}
+                        <ul class="chapter-list">
+                            {% for chapter in subject.chapters %}
+                            <li class="chapter-item">
+                                <div class="chapter-info">
+                                    <i class="fas fa-file-alt chapter-icon"></i>
+                                    <h5 class="chapter-name">{{ chapter.name }}</h5>
+                                    <span class="difficulty-badge difficulty-{{ chapter.difficulty_level }}">
+                                        {{ chapter.difficulty_level }}
+                                    </span>
+                                </div>
+                                <div class="chapter-actions">
+                                    <a href="{{ url_for('admin.edit_chapter', id=chapter.id) }}"
+                                        class="btn btn-outline-primary btn-sm">
                                         <i class="fas fa-edit"></i> Edit
                                     </a>
-                                    <a href="{{ url_for('admin.chapter_add', subject_id=subject.id) }}" class="btn btn-outline-success btn-sm">
-                                        <i class="fas fa-plus"></i> Add Chapter
+                                    <a href="{{ url_for('admin.create_quiz', chapter_id=chapter.id) }}"
+                                        class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-plus"></i> Add Quiz
                                     </a>
-                                    <a href="{{ url_for('admin.delete_subject', id=subject.id) }}" class="btn btn-outline-danger btn-sm"
-                                       onclick="return confirm('Are you sure you want to delete this subject? This will also delete all associated chapters and quizzes.')">
+                                    <a href="{{ url_for('admin.delete_chapter', id=chapter.id) }}"
+                                        class="btn btn-outline-danger btn-sm"
+                                        onclick="return confirm('Are you sure you want to delete this chapter? This will also delete all associated quizzes.')">
                                         <i class="fas fa-trash"></i> Delete
                                     </a>
                                 </div>
-                                <i class="fas fa-chevron-right toggle-icon"></i>
-                            </div>
-                        </div>
-                        
-                        <div class="chapter-container" id="subject-{{ subject.id }}">
-                            {% if subject.chapters %}
-                                <ul class="chapter-list">
-                                    {% for chapter in subject.chapters %}
-                                    <li class="chapter-item">
-                                        <div class="chapter-info">
-                                            <i class="fas fa-file-alt chapter-icon"></i>
-                                            <h5 class="chapter-name">{{ chapter.name }}</h5>
-                                            <span class="difficulty-badge difficulty-{{ chapter.difficulty_level }}">
-                                                {{ chapter.difficulty_level }}
-                                            </span>
-                                        </div>
-                                        <div class="chapter-actions">
-                                            <a href="{{ url_for('admin.edit_chapter', id=chapter.id) }}" class="btn btn-outline-primary btn-sm">
-                                                <i class="fas fa-edit"></i> Edit
-                                            </a>
-                                            <a href="{{ url_for('admin.create_quiz', chapter_id=chapter.id) }}" class="btn btn-outline-success btn-sm">
-                                                <i class="fas fa-plus"></i> Add Quiz
-                                            </a>
-                                            <a href="{{ url_for('admin.delete_chapter', id=chapter.id) }}" class="btn btn-outline-danger btn-sm"
-                                               onclick="return confirm('Are you sure you want to delete this chapter? This will also delete all associated quizzes.')">
-                                                <i class="fas fa-trash"></i> Delete
-                                            </a>
-                                        </div>
-                                    </li>
-                                    {% endfor %}
-                                </ul>
-                            {% else %}
-                                <div class="empty-message">No chapters available for this subject.</div>
-                            {% endif %}
-                        </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <div class="empty-message">No chapters available for this subject.</div>
+                        {% endif %}
                     </div>
-                    {% endfor %}
+                </div>
+                {% endfor %}
                 {% else %}
-                    <div class="alert alert-info">No subjects have been added yet. Click the "Add Subject" button to create your first subject.</div>
+                <div class="alert alert-info">No subjects have been added yet. Click the "Add Subject" button to create
+                    your first subject.</div>
                 {% endif %}
             </div>
         </div>
     </div>
-    
+
     <!-- Recent Activities -->
     <div class="activities-grid">
         <!-- Recent Users -->
@@ -560,7 +582,7 @@
                     <div class="list-group-item">
                         <div class="d-flex w-100 justify-content-between">
                             <h5 class="mb-1">{{ score.user.username }}</h5>
-                            <small>{{ score.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                            <small>{{score.timestamp}}</small>
                         </div>
                         <p class="mb-1">Score: {{ score.marks }}</p>
                     </div>
@@ -572,15 +594,29 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('small').forEach(smallTag => {
+        let timestamp = smallTag.textContent.trim();
+        if (!isNaN(timestamp) && timestamp !== '') {
+            let date = new Date(parseInt(timestamp) * 1000);
+            smallTag.textContent = date.toLocaleString('en-IN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+            });
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
         // Add click listeners for subject headers
         const subjectHeaders = document.querySelectorAll('.subject-header');
         subjectHeaders.forEach(header => {
-            header.addEventListener('click', function() {
+            header.addEventListener('click', function () {
                 const targetId = this.getAttribute('data-toggle');
                 const chapterContainer = document.getElementById(targetId);
                 const toggleIcon = this.querySelector('.toggle-icon');
-                
+
                 // Toggle the chapter container visibility
                 chapterContainer.classList.toggle('show-chapters');
                 toggleIcon.classList.toggle('rotate-icon');
@@ -589,4 +625,3 @@
     });
 </script>
 {% endblock %}
-

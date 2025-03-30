@@ -12,12 +12,18 @@
         backdrop-filter: blur(10px);
     }
 
+    .card h3{
+        margin: 0;
+    }
+
     .card-header {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
         border-radius: 15px 15px 0 0 !important;
-        padding: 1.5rem;
+        padding: 10px;
         border: none;
+        display: flex;
+        justify-content: center;
     }
 
     .form-control {
@@ -54,6 +60,34 @@
         font-size: 0.75rem;
         color: #6c757d;
         margin-left: 0.5rem;
+    }
+
+    .row{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .row>div{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+    }
+
+    .row>div>label,.row>div>input{
+        width: 100%;
+    }
+
+
+    .card-body {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
     }
 </style>
 {% endblock %}

@@ -445,6 +445,13 @@ def user_summary():
     avg_scores = [round(item.avg_score, 2) for item in subject_avg_scores]
     top_scores = [round(item.top_score, 2) for item in subject_top_scores]
 
+    # Calculate weighted average based on quiz counts
+    total_quizzes = sum(quiz_counts)
+    weighted_avg = 0
+    if total_quizzes > 0:
+        for i in range(len(subjects)):
+            weighted_avg += avg_scores[i] * (quiz_counts[i] / total_quizzes)
+
     return render_template(
         "user_summary.html",
         user=current_user,
@@ -453,7 +460,8 @@ def user_summary():
         months=months,
         attempts=attempts,
         avg_scores=avg_scores,
-        top_scores=top_scores
+        top_scores=top_scores,
+        weighted_avg=round(weighted_avg, 1)  # New weighted average
     )
 
 

@@ -4,34 +4,49 @@
 <div class="container mt-4">
     {% include 'flash_message.html' %}
     
-    <div class="card">
-        <div class="card-header">
-            <h3>{{ 'Edit' if chapter else 'Add' }} Chapter</h3>
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">{{ 'Edit' if chapter else 'Add New' }} Chapter</h3>
         </div>
         <div class="card-body">
             <form method="POST" action="{{ url_for('admin.chapter_add', subject_id=subject_id) if not chapter else url_for('admin.edit_chapter', id=chapter.id) }}">
-                <div class="mb-3">
-                    <label for="name" class="form-label">Chapter Name</label>
-                    <input type="text" class="form-control" id="name" name="name" value="{{ chapter.name if chapter else '' }}" required>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="name" class="form-label fw-bold">Chapter Name*</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               value="{{ chapter.name if chapter else '' }}" 
+                               placeholder="Enter chapter name" required>
+                        <small class="text-muted">Maximum 64 characters</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="difficulty_level" class="form-label fw-bold">Difficulty Level*</label>
+                        <select class="form-select" id="difficulty_level" name="difficulty_level" required>
+                            <option value="" disabled selected>Select difficulty</option>
+                            <option value="Easy" {% if chapter and chapter.difficulty_level == 'Easy' %}selected{% endif %}>Easy</option>
+                            <option value="Medium" {% if chapter and chapter.difficulty_level == 'Medium' %}selected{% endif %}>Medium</option>
+                            <option value="Hard" {% if chapter and chapter.difficulty_level == 'Hard' %}selected{% endif %}>Hard</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="mb-3">
-                    <label for="description" class="form-label">Description</label>
-                    <textarea class="form-control" id="description" name="description" rows="3" required>{{ chapter.description if chapter else '' }}</textarea>
+                    <label for="description" class="form-label fw-bold">Description*</label>
+                    <textarea class="form-control" id="description" name="description" 
+                              rows="4" placeholder="Enter chapter description" required>{{ chapter.description if chapter else '' }}</textarea>
                 </div>
                 <div class="mb-3">
-                    <label for="difficulty_level" class="form-label">Difficulty Level</label>
-                    <select class="form-select" id="difficulty_level" name="difficulty_level" required>
-                        <option value="Easy" {% if chapter and chapter.difficulty_level == 'Easy' %}selected{% endif %}>Easy</option>
-                        <option value="Medium" {% if chapter and chapter.difficulty_level == 'Medium' %}selected{% endif %}>Medium</option>
-                        <option value="Hard" {% if chapter and chapter.difficulty_level == 'Hard' %}selected{% endif %}>Hard</option>
-                    </select>
+                    <label class="form-label fw-bold">Subject</label>
+                    <input type="text" class="form-control" value="{{ subject.name }}" disabled>
                 </div>
-                <div class="d-flex justify-content-between">
-                    <button type="submit" class="btn btn-primary">{{ 'Update' if chapter else 'Create' }} Chapter</button>
-                    <a href="{{ url_for('admin.admin') }}" class="btn btn-secondary">Cancel</a>
+                <div class="d-flex justify-content-between mt-4">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-2"></i>{{ 'Update' if chapter else 'Create' }} Chapter
+                    </button>
+                    <a href="{{ url_for('admin.admin') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-2"></i>Cancel
+                    </a>
                 </div>
             </form>
         </div>
     </div>
 </div>
-{% endblock %} 
+{% endblock %}

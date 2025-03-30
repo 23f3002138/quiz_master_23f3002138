@@ -64,20 +64,20 @@
                 <div class="form-group">
                     <label for="name" class="form-label mt-4 fw-semibold">Name:</label>
                     <input type="text" class="form-control" name="name" placeholder="Enter chapter name"
-                        value="{{ chapters.name }}" required>
+                        value="{{ chapter.name }}" required>
                 </div>
                 <div class="form-group">
                     <label for="description" class="form-label mt-4 fw-semibold">Description:</label>
                     <textarea class="form-control" name="description" rows="3"
-                        placeholder="Enter chapter description">{{ chapters.description }}</textarea>
+                        placeholder="Enter chapter description">{{ chapter.description }}</textarea>
 
                 </div>
                 <div class="form-group">
                     <label for="difficulty_level" class="form-label mt-4 fw-semibold">Difficulty Level:</label>
                     <select class="form-control" name="difficulty_level" id="difficulty_level" required>
-                        <option value="Easy" {% if chapters.difficulty_level == 'Easy' %}selected{% endif %}>Easy</option>
-                        <option value="Medium" {% if chapters.difficulty_level == 'Medium' %}selected{% endif %}>Medium</option>
-                        <option value="Hard" {% if chapters.difficulty_level == 'Hard' %}selected{% endif %}>Hard</option>
+                        <option value="Easy" {% if chapter.difficulty_level == 'Easy' %}selected{% endif %}>Easy</option>
+                        <option value="Medium" {% if chapter.difficulty_level == 'Medium' %}selected{% endif %}>Medium</option>
+                        <option value="Hard" {% if chapter.difficulty_level == 'Hard' %}selected{% endif %}>Hard</option>
                     </select>
                 </div>
                 <button type="submit" class="btn btn-primary btn-block mt-3">
