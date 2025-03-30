@@ -30,7 +30,7 @@
             <div class="card bg-success text-white">
                 <div class="card-body">
                     <h5 class="card-title">Average Score</h5>
-                    <h2 class="card-text">{{ "%.1f"|format(avg_scores|sum / avg_scores|length if avg_scores else 0) }}%</h2>
+                    <h2 class="card-text">{{ "%.1f"|format(weighted_avg) }}%</h2>
                 </div>
             </div>
         </div>
