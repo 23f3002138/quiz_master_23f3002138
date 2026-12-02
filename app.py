@@ -15,6 +15,12 @@ def create_app():
     # Configure.the.Flask.application
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'your-secret-key')
     app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///quiz.db')
+    # Live demo on Vercel: the filesystem is read-only except /tmp, so the demo
+    # database is built there from seed_demo.py when a server instance starts.
+    demo_db = None
+    if os.getenv('VERCEL') or os.getenv('QM_DEMO_DB'):
+        demo_db = os.getenv('QM_DEMO_DB', '/tmp/quiz_demo.db')
+        app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{demo_db}'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     
     # Initialize.extensions.with.app
@@ -25,7 +31,16 @@ def create_app():
     # Set.up.user.loader
     @login_manager.user_loader
     def load_user(user_id):
-        return User.query.get(int(user_id))
+        if not demo_db:
+            return User.query.get(int(user_id))
+        # Demo mode: sessions carry the username (see User.get_id), because each
+        # serverless instance has its own /tmp database with its own row ids.
+        # A guest created on another instance is recreated here.
+        user = User.query.filter_by(username=user_id).first()
+        if user is None and user_id.startswith('guest_'):
+            from controllers.user_routes import create_guest_student
+            user = create_guest_student(user_id)
+        return user
     
     # Register.blueprints
     from controllers.admin_routes import admin_bp
@@ -37,6 +52,10 @@ def create_app():
     
     # Create.database.tables.and.initialize.admin.user
     with app.app_context():
+        if demo_db and not os.path.exists(demo_db):
+            from seed_demo import seed
+            seed()
+
         # Drop all tables first to ensure clean schema
         #db.drop_all()
         # Create all tables

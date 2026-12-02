@@ -13,4 +13,12 @@ logs/
 *.tmp
 tmp/
 .venv/
+__pycache__/__pycache__/
+*.pyc
+.vercel
+
 __pycache__/
+*.pyc
+.vercel
+
+.vercel

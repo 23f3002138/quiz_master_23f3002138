@@ -2,6 +2,7 @@ from extensions import db
 from flask_login import UserMixin as Mixin
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
+import os
 
 class User(Mixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -14,6 +15,13 @@ class User(Mixin, db.Model):
     is_admin = db.Column(db.Boolean, default=False)
     scores = db.relationship('Score', backref='user', lazy=True)
     
+    def get_id(self):
+        # In the serverless demo, row ids differ between instances; use the
+        # (unique) username as the session id instead.
+        if os.getenv('VERCEL') or os.getenv('QM_DEMO_DB'):
+            return self.username
+        return str(self.id)
+
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
         

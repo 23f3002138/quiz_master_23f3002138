@@ -33,7 +33,58 @@ def index():
         if current_user.is_admin:
             return redirect(url_for("admin.admin"))
         return redirect(url_for("user.home"))
-    return redirect(url_for("user.login"))
+    stats = {
+        "subjects": Subject.query.count(),
+        "quizzes": Quiz.query.count(),
+        "questions": Question.query.count(),
+    }
+    return render_template("landing.html", stats=stats)
+
+
+# One-click sign-in for the public demo (accounts created by seed_demo.py).
+DEMO_ACCOUNTS = {"student": "demo", "admin": "admin"}
+
+
+def create_guest_student(username=None):
+    """Each demo visitor gets a fresh student copied from the demo account,
+    so every quiz can be attempted (a quiz may be taken once per user)."""
+    import secrets
+
+    template = User.query.filter_by(username=DEMO_ACCOUNTS["student"]).first()
+    if not template:
+        return None
+    username = username or f"guest_{secrets.token_hex(3)}"
+    tag = username.removeprefix("guest_")
+    guest = User(
+        username=username,
+        full_name="Guest Student",
+        email=f"guest_{tag}@example.com",
+        password_hash=template.password_hash,
+        qualification=template.qualification,
+    )
+    db.session.add(guest)
+    db.session.flush()
+    # Keep two past attempts so the history and charts are not empty.
+    for s in Score.query.filter_by(user_id=template.id).order_by(Score.timestamp).limit(2):
+        db.session.add(Score(user_id=guest.id, quiz_id=s.quiz_id, marks=s.marks,
+                             timestamp=s.timestamp, time_taken=s.time_taken))
+    db.session.commit()
+    return guest
+
+
+@user_bp.route("/demo/<role>")
+def demo_login(role):
+    if role == "student":
+        user = create_guest_student()
+    else:
+        username = DEMO_ACCOUNTS.get(role)
+        user = User.query.filter_by(username=username).first() if username else None
+    if not user:
+        flash("Demo account not available.", "error")
+        return redirect(url_for("user.login"))
+    login_user(user)
+    flash(f"You are exploring the demo as {user.full_name}.", "success")
+    return redirect(url_for("admin.admin") if user.is_admin else url_for("user.home"))
 
 
 @user_bp.route("/login")
@@ -328,9 +379,12 @@ def save_answer(id):
             flash(f"Question {question_id} not found", "error")
             return redirect(url_for("user.start_quiz", id=id))
 
-        if (question.correct_option in answers[question_id]) or (
-            str(options.get(question.correct_option)) in str(answers[question_id])
-        ):
+        # correct_option stores the option number (1-4, or A-D in older data).
+        # The answer arrives as "option<n>" (take_quiz.html) or as the option's text.
+        correct_index = options.get(question.correct_option, question.correct_option)
+        correct_text = getattr(question, f"option{correct_index}", None)
+        answer = answers[question_id]
+        if answer == f"option{correct_index}" or (correct_text is not None and answer == correct_text):
             correct_answers += 1
             score += 1
         else:

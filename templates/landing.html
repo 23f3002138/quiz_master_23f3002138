@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master · Create, take and track quizzes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --ink: #0f172a; --muted: #5b6b82; --brand: #2563eb; --brand-2: #7c3aed; --bg: #f8fafc; }
+        body { background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(248,250,252,.85); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
+        .brand { font-weight: 800; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+        .brand i { color: var(--brand); }
+        .hero { padding: 6rem 0 4rem; position: relative; overflow: hidden; }
+        .hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,.18), transparent 65%); pointer-events: none; }
+        .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+        .grad { background: linear-gradient(100deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .lead { color: var(--muted); max-width: 36rem; }
+        .btn-brand { background: var(--brand); color: #fff; border: 0; border-radius: 999px; padding: .8rem 1.5rem; font-weight: 600; }
+        .btn-brand:hover { background: #1d4ed8; color: #fff; }
+        .btn-ghost { border: 1px solid #cbd5e1; border-radius: 999px; padding: .8rem 1.5rem; font-weight: 600; color: var(--ink); background: #fff; }
+        .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+        .mock { background: #fff; border: 1px solid #e2e8f0; border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(15,23,42,.35); padding: 1.25rem; }
+        .mock .bar { display: flex; gap: 6px; margin-bottom: 1rem; } .mock .bar span { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; }
+        .opt { border: 1px solid #e2e8f0; border-radius: 10px; padding: .6rem .8rem; margin-bottom: .5rem; font-size: .95rem; }
+        .opt.on { border-color: var(--brand); background: #eff6ff; color: var(--brand); font-weight: 600; }
+        .timer { font-variant-numeric: tabular-nums; background: #eef2ff; color: var(--brand-2); border-radius: 999px; padding: .2rem .7rem; font-size: .8rem; font-weight: 600; }
+        .stat { font-size: 1.8rem; font-weight: 800; } .stat-label { color: var(--muted); font-size: .85rem; }
+        section { padding: 4.5rem 0; }
+        .feature { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; height: 100%; transition: transform .2s, box-shadow .2s; }
+        .feature:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(15,23,42,.35); }
+        .feature i { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: #eff6ff; color: var(--brand); margin-bottom: 1rem; }
+        .role-card { border-radius: 20px; padding: 2rem; height: 100%; border: 1px solid #e2e8f0; background: #fff; }
+        .role-card.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+        .role-card.dark .text-muted { color: #94a3b8 !important; }
+        .kbd { font-family: ui-monospace, monospace; background: #f1f5f9; border-radius: 6px; padding: .1rem .4rem; font-size: .85rem; color: var(--ink); }
+        footer { color: var(--muted); font-size: .9rem; border-top: 1px solid #e2e8f0; }
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+        .reveal.in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+    </style>
+</head>
+<body>
+<div class="nav-wrap">
+    <div class="container d-flex align-items-center justify-content-between py-3">
+        <a class="brand fs-5" href="/"><i class="fa-solid fa-circle-question me-1"></i> Quiz Master</a>
+        <div class="d-flex gap-2">
+            <a class="btn btn-ghost btn-sm px-3 py-2" href="{{ url_for('user.login') }}">Log in</a>
+            <a class="btn btn-brand btn-sm px-3 py-2" href="{{ url_for('user.register') }}">Sign up</a>
+        </div>
+    </div>
+</div>
+
+<header class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <span class="badge rounded-pill text-bg-light border mb-3 px-3 py-2">Flask · SQLAlchemy · Bootstrap</span>
+                <h1>Create, take and <span class="grad">track quizzes</span> in one place.</h1>
+                <p class="lead mt-3 fs-5">Admins organise subjects, chapters and timed quizzes. Students attempt them, get scored instantly and follow their progress over time.</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a class="btn btn-brand" href="{{ url_for('user.demo_login', role='student') }}"><i class="fa-solid fa-play me-2"></i>Try as student</a>
+                    <a class="btn btn-ghost" href="{{ url_for('user.demo_login', role='admin') }}"><i class="fa-solid fa-user-shield me-2"></i>Try as admin</a>
+                </div>
+                <p class="small text-muted mt-3 mb-0">No sign-up needed. Demo data resets from time to time.</p>
+                <div class="d-flex gap-5 mt-5">
+                    <div><div class="stat">{{ stats.subjects }}</div><div class="stat-label">Subjects</div></div>
+                    <div><div class="stat">{{ stats.quizzes }}</div><div class="stat-label">Quizzes</div></div>
+                    <div><div class="stat">{{ stats.questions }}</div><div class="stat-label">Questions</div></div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="mock">
+                    <div class="bar"><span></span><span></span><span></span></div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div><div class="small text-muted">Python · Basics</div><div class="fw-bold">Question 3 of 5</div></div>
+                        <span class="timer" id="timer"><i class="fa-regular fa-clock me-1"></i>09:42</span>
+                    </div>
+                    <p class="fw-semibold">Which of these is immutable?</p>
+                    <div class="opt">list</div>
+                    <div class="opt">dict</div>
+                    <div class="opt on"><i class="fa-solid fa-circle-check me-2"></i>tuple</div>
+                    <div class="opt">set</div>
+                    <div class="progress mt-3" style="height:6px"><div class="progress-bar" style="width:60%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="bg-white border-top border-bottom">
+    <div class="container">
+        <h2 class="fw-bold mb-2 reveal">What it does</h2>
+        <p class="text-muted mb-4 reveal">The full workflow of a small online assessment platform.</p>
+        <div class="row g-3">
+            {% for icon, title, text in [
+                ('fa-sitemap', 'Subject → chapter → quiz', 'Admins build a clear content hierarchy and write multiple-choice questions.'),
+                ('fa-stopwatch', 'Timed attempts', 'Each quiz has a duration; the timer runs while the student answers.'),
+                ('fa-bolt', 'Instant scoring', 'Answers are graded on submit and the score is saved with the time taken.'),
+                ('fa-chart-column', 'Progress summary', 'Charts of past attempts per subject and month for each student.'),
+                ('fa-magnifying-glass', 'Search', 'Admins search users, subjects and quizzes; students search quizzes.'),
+                ('fa-user-lock', 'Role-based access', 'Separate admin and student areas with secure login (Flask-Login).'),
+            ] %}
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="feature">
+                    <i class="fa-solid {{ icon }}"></i>
+                    <h3 class="h6 fw-bold">{{ title }}</h3>
+                    <p class="text-muted mb-0 small">{{ text }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="fw-bold mb-4 reveal">Pick a role and explore</h2>
+        <div class="row g-3">
+            <div class="col-md-6 reveal">
+                <div class="role-card">
+                    <h3 class="h5 fw-bold"><i class="fa-solid fa-graduation-cap me-2 text-primary"></i>Student</h3>
+                    <p class="text-muted">Browse quizzes, start one, answer against the clock and see your score and history.</p>
+                    <p class="small mb-3">You get your own guest account, so every quiz is open to you.</p>
+                    <a class="btn btn-brand" href="{{ url_for('user.demo_login', role='student') }}">Open student demo</a>
+                </div>
+            </div>
+            <div class="col-md-6 reveal">
+                <div class="role-card dark">
+                    <h3 class="h5 fw-bold"><i class="fa-solid fa-user-shield me-2"></i>Admin</h3>
+                    <p class="text-muted">Create subjects, chapters, quizzes and questions, manage users and view statistics.</p>
+                    <p class="small mb-3">Login: <span class="kbd">admin</span> / <span class="kbd">admin</span></p>
+                    <a class="btn btn-light rounded-pill px-4 py-2 fw-semibold" href="{{ url_for('user.demo_login', role='admin') }}">Open admin demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+        <span>Quiz Master · built by Yaswanth Vaddi</span>
+        <a href="https://github.com/23f3002138/quiz_master_23f3002138" class="text-reset">Source on GitHub <i class="fa-brands fa-github ms-1"></i></a>
+    </div>
+</footer>
+
+<script>
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    let t = 582; const el = document.getElementById('timer');
+    setInterval(() => { t = t > 0 ? t - 1 : 600; el.innerHTML = '<i class="fa-regular fa-clock me-1"></i>' + String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }, 1000);
+</script>
+</body>
+</html>
