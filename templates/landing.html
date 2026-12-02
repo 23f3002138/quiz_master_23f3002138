@@ -47,8 +47,13 @@
     <div class="container d-flex align-items-center justify-content-between py-3">
         <a class="brand fs-5" href="/"><i class="fa-solid fa-circle-question me-1"></i> Quiz Master</a>
         <div class="d-flex gap-2">
+            {% if current_user.is_authenticated %}
+            <a class="btn btn-ghost btn-sm px-3 py-2" href="{{ url_for('user.logout') }}">Log out</a>
+            <a class="btn btn-brand btn-sm px-3 py-2" href="{{ url_for('admin.admin') if current_user.is_admin else url_for('user.home') }}">My dashboard</a>
+            {% else %}
             <a class="btn btn-ghost btn-sm px-3 py-2" href="{{ url_for('user.login') }}">Log in</a>
             <a class="btn btn-brand btn-sm px-3 py-2" href="{{ url_for('user.register') }}">Sign up</a>
+            {% endif %}
         </div>
     </div>
 </div>
@@ -65,6 +70,9 @@
                     <a class="btn btn-ghost" href="{{ url_for('user.demo_login', role='admin') }}"><i class="fa-solid fa-user-shield me-2"></i>Try as admin</a>
                 </div>
                 <p class="small text-muted mt-3 mb-0">No sign-up needed. Demo data resets from time to time.</p>
+                {% if current_user.is_authenticated %}
+                <p class="small mt-2 mb-0">Signed in as <strong>{{ current_user.full_name }}</strong> · <a href="{{ url_for('admin.admin') if current_user.is_admin else url_for('user.home') }}">continue to your dashboard</a></p>
+                {% endif %}
                 <div class="d-flex gap-5 mt-5">
                     <div><div class="stat">{{ stats.subjects }}</div><div class="stat-label">Subjects</div></div>
                     <div><div class="stat">{{ stats.quizzes }}</div><div class="stat-label">Quizzes</div></div>

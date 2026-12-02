@@ -75,23 +75,46 @@ Take Quiz - {{ quiz.name }}
     }
 
     .option-item {
+        position: relative;
         background: #f8f9fa;
         border: 2px solid transparent;
         border-radius: 10px;
-        padding: 1rem;
+        padding: 0;
         cursor: pointer;
         transition: all 0.3s ease;
     }
+
+    .question-block.unanswered {
+        border-color: #e5484d !important;
+        box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.15);
+    }
+
+    .form-message {
+        display: none;
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        background: #fff1f1;
+        color: #b42318;
+        font-weight: 500;
+    }
+    .form-message.show { display: block; }
 
     .option-item:hover {
         background: rgba(65, 88, 208, 0.05);
         border-color: #4158D0;
     }
 
+    /* Visually hidden but still a real, focusable radio. */
     .option-item input[type="radio"] {
-        display: none;
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+        pointer-events: none;
     }
 
+    /* The label fills the whole box, so clicking anywhere selects the option. */
     .option-item label {
         display: flex;
         align-items: center;
@@ -99,6 +122,13 @@ Take Quiz - {{ quiz.name }}
         cursor: pointer;
         width: 100%;
         margin: 0;
+        padding: 1rem;
+    }
+
+    .option-item input[type="radio"]:focus-visible + label {
+        outline: 2px solid #4158D0;
+        outline-offset: 2px;
+        border-radius: 8px;
     }
 
     .option-item label::before {
@@ -252,19 +282,19 @@ Take Quiz - {{ quiz.name }}
             <div class="question-text">{{ loop.index }}. {{ question.question_name }}</div>
             <div class="options">
                 <div class="option-item">
-                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_1" value="option1" required>
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_1" value="option1">
                     <label for="q{{ question.id }}_1">{{ question.option1 }}</label>
                 </div>
                 <div class="option-item">
-                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_2" value="option2" required>
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_2" value="option2">
                     <label for="q{{ question.id }}_2">{{ question.option2 }}</label>
                 </div>
                 <div class="option-item">
-                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_3" value="option3" required>
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_3" value="option3">
                     <label for="q{{ question.id }}_3">{{ question.option3 }}</label>
                 </div>
                 <div class="option-item">
-                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_4" value="option4" required>
+                    <input type="radio" name="answer_{{ question.id }}" id="q{{ question.id }}_4" value="option4">
                     <label for="q{{ question.id }}_4">{{ question.option4 }}</label>
                 </div>
             </div>
@@ -272,6 +302,7 @@ Take Quiz - {{ quiz.name }}
         {% endfor %}
 
         <button type="submit" class="submit-btn" id="submitBtn">Submit Quiz</button>
+        <div class="form-message" id="formMessage" role="alert"></div>
     </form>
 </div>
 {% endblock %}
@@ -317,25 +348,37 @@ Take Quiz - {{ quiz.name }}
         const form = document.getElementById('quizForm');
         const submitBtn = document.getElementById('submitBtn');
 
+        const message = document.getElementById('formMessage');
+
+        // Clear a question's warning as soon as it is answered.
+        form.addEventListener('change', function(e) {
+            const block = e.target.closest('.question-block');
+            if (block) block.classList.remove('unanswered');
+        });
+
         form.addEventListener('submit', function(e) {
             e.preventDefault();
-            
+
             const questions = document.querySelectorAll('.question-block');
-            let allAnswered = true;
             let unansweredQuestions = [];
-            
+            let firstUnanswered = null;
+
             questions.forEach((question, index) => {
-                const radios = question.querySelectorAll('input[type="radio"]:checked');
-                if (radios.length === 0) {
-                    allAnswered = false;
+                const answered = question.querySelector('input[type="radio"]:checked');
+                question.classList.toggle('unanswered', !answered);
+                if (!answered) {
                     unansweredQuestions.push(index + 1);
+                    if (!firstUnanswered) firstUnanswered = question;
                 }
             });
 
-            if (!allAnswered) {
-                alert(`Please answer all questions before submitting.\nUnanswered questions: ${unansweredQuestions.join(', ')}`);
+            if (unansweredQuestions.length) {
+                message.textContent = `Please answer all questions before submitting. Unanswered: ${unansweredQuestions.join(', ')}`;
+                message.classList.add('show');
+                firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
+            message.classList.remove('show');
 
             submitBtn.disabled = true;
             submitBtn.textContent = 'Submitting...';

@@ -29,10 +29,7 @@ def validate_password(password):
 
 @user_bp.route("/")
 def index():
-    if current_user.is_authenticated:
-        if current_user.is_admin:
-            return redirect(url_for("admin.admin"))
-        return redirect(url_for("user.home"))
+    # Always show the landing page; signed-in visitors get a "continue" link.
     stats = {
         "subjects": Subject.query.count(),
         "quizzes": Quiz.query.count(),
