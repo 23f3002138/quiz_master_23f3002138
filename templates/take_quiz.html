@@ -85,8 +85,8 @@ Take Quiz - {{ quiz.name }}
     }
 
     .question-block.unanswered {
-        border-color: #e5484d !important;
-        box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.15);
+        border-color: #f0a830 !important;
+        box-shadow: 0 0 0 3px rgba(240, 168, 48, 0.18);
     }
 
     .form-message {
@@ -94,8 +94,8 @@ Take Quiz - {{ quiz.name }}
         margin-top: 1rem;
         padding: 0.75rem 1rem;
         border-radius: 10px;
-        background: #fff1f1;
-        color: #b42318;
+        background: #fff8e6;
+        color: #8a5300;
         font-weight: 500;
     }
     .form-message.show { display: block; }
@@ -350,10 +350,20 @@ Take Quiz - {{ quiz.name }}
 
         const message = document.getElementById('formMessage');
 
-        // Clear a question's warning as soon as it is answered.
+        // Skipping questions is allowed: the first submit with blanks asks for
+        // confirmation, the second one submits (blank answers score zero).
+        let confirmedSkip = false;
+        const resetConfirm = () => {
+            confirmedSkip = false;
+            submitBtn.textContent = 'Submit Quiz';
+            message.classList.remove('show');
+        };
+
+        // Clear a question's highlight as soon as it is answered.
         form.addEventListener('change', function(e) {
             const block = e.target.closest('.question-block');
             if (block) block.classList.remove('unanswered');
+            if (confirmedSkip) resetConfirm();
         });
 
         form.addEventListener('submit', function(e) {
@@ -372,9 +382,12 @@ Take Quiz - {{ quiz.name }}
                 }
             });
 
-            if (unansweredQuestions.length) {
-                message.textContent = `Please answer all questions before submitting. Unanswered: ${unansweredQuestions.join(', ')}`;
+            if (unansweredQuestions.length && !confirmedSkip) {
+                const n = unansweredQuestions.length;
+                message.textContent = `You left ${n} question${n > 1 ? 's' : ''} unanswered (${unansweredQuestions.join(', ')}). They will count as not correct. Click "Submit anyway" to finish, or answer them first.`;
                 message.classList.add('show');
+                submitBtn.textContent = 'Submit anyway';
+                confirmedSkip = true;
                 firstUnanswered.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
